@@ -44,15 +44,17 @@ test('Navigation menu links stay on the current host', () => {
   assert.match(html, /aria-label="blog" href="\/blog\/"/);
   assert.match(html, /aria-label="rss" href="\/feed\.xml"/);
   assert.match(html, /aria-label="contato" href="\/#contato"/);
-  assert.doesNotMatch(html, /href="https:\/\/www\.gawiga\.com\/(?:blog\/|feed\.xml|#contato)?"/);
+  const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(navigation, 'expected navigation');
+  assert.doesNotMatch(navigation, /href="https:\/\/www\.gawiga\.com\/(?:blog\/|feed\.xml|#contato)?"/);
 });
 
 test('Portuguese and English blogs list all posts in their own language', () => {
   const portugueseBlog = readSiteFile('blog/index.html');
   const englishBlog = readSiteFile('en/blog/index.html');
 
-  assert.equal((portugueseBlog.match(/class="post-item"/g) || []).length, 15);
-  assert.equal((englishBlog.match(/class="post-item"/g) || []).length, 15);
+  assert.equal((portugueseBlog.match(/class="post-item"/g) || []).length, 16);
+  assert.equal((englishBlog.match(/class="post-item"/g) || []).length, 16);
   assert.match(portugueseBlog, /Orquestrando Agentes/);
   assert.doesNotMatch(portugueseBlog, /Orchestrating Agents/);
   assert.match(englishBlog, /Orchestrating Agents/);
@@ -74,6 +76,11 @@ test('Language switch links each agent article to its translation', () => {
   assert.doesNotMatch(englishHome, /Orgulhosamente hospedado/);
   assert.match(englishPost, /About the author/);
   assert.match(englishPost, /Comments loaded/);
+
+  const portugueseHostingPost = readSiteFile('blog/hospedar-pocketbase.html');
+  const englishHostingPost = readSiteFile('en/blog/hosting-apis.html');
+  assert.match(portugueseHostingPost, /aria-label="idioma" href="\/en\/blog\/hosting-apis"/);
+  assert.match(englishHostingPost, /aria-label="language" href="\/blog\/hospedar-pocketbase"/);
 });
 
 test('Compiled stylesheet preserves the current visual system and breakpoints', () => {
@@ -126,6 +133,38 @@ test('Jekyll build generates critical public files', () => {
   ].forEach((file) => {
     assert.ok(fs.existsSync(path.join(siteDir, file)), `expected ${file} to exist`);
   });
+});
+
+test('Sitemap, feed and canonical URLs use the public domain', () => {
+  const origin = 'https://www.gawiga.com';
+  const sitemap = readSiteFile('sitemap.xml');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+
+  assert.ok(urls.length > 0, 'expected post URLs in sitemap');
+  ['/', '/blog/', '/en/blog/'].forEach((pathname) => {
+    assert.ok(urls.includes(`${origin}${pathname}`), pathname);
+  });
+  assert.equal(new Set(urls).size, urls.length, 'sitemap URLs should be unique');
+  urls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.origin, origin);
+    assert.doesNotMatch(parsed.pathname, /\/\//);
+  });
+
+  [
+    ['index.html', '/'],
+    ['blog/index.html', '/blog/'],
+    ['blog/drex.html', '/blog/drex'],
+    ['en/blog/orchestrating-agents.html', '/en/blog/orchestrating-agents']
+  ].forEach(([file, pathname]) => {
+    const html = readSiteFile(file);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${pathname}">`), file);
+  });
+
+  assert.ok(readSiteFile('robots.txt').includes(`Sitemap: ${origin}/sitemap.xml`));
+  const feed = readSiteFile('feed.xml');
+  assert.ok(feed.includes(`${origin}/feed.xml`));
+  assert.doesNotMatch(feed, /localhost:4000/);
 });
 
 test('Home page references the main stylesheet and script bundle', () => {
