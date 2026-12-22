@@ -78,8 +78,8 @@ test('Language switch links each agent article to its translation', () => {
   assert.match(englishPost, /Comments loaded/);
 
   const portugueseHostingPost = readSiteFile('blog/hospedar-pocketbase.html');
-  const englishHostingPost = readSiteFile('en/blog/hosting-apis.html');
-  assert.match(portugueseHostingPost, /aria-label="idioma" href="\/en\/blog\/hosting-apis"/);
+  const englishHostingPost = readSiteFile('en/blog/hosting-pocketbase.html');
+  assert.match(portugueseHostingPost, /aria-label="idioma" href="\/en\/blog\/hosting-pocketbase"/);
   assert.match(englishHostingPost, /aria-label="language" href="\/blog\/hospedar-pocketbase"/);
 });
 

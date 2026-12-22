@@ -6,7 +6,7 @@ image: '/assets/img/'
 permalink: /blog/hospedar-pocketbase
 lang: pt
 translation_key: /blog/hospedar-pocketbase
-translation_url: /en/blog/hosting-apis
+translation_url: /en/blog/hosting-pocketbase
 description: Como hospedar sua propria API de graça
 ---
 
