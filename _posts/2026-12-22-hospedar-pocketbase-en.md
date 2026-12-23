@@ -1,15 +1,15 @@
 ---
 layout: post
-title: "Hosting APIs"
+title: "Hosting Pocketbase"
 date: 2026-12-22
 image: '/assets/img/'
-permalink: /en/blog/hosting-apis
+permalink: /en/blog/hosting-pocketbase
 lang: en
 translation_key: /blog/hospedar-pocketbase
 translation_url: /blog/hospedar-pocketbase
-description: How to build your web app for free today (Part 2)
+description: How to build your web app for free today
 ---
-# How to Host Your Own System for Free (Part 2)
+# How to Host Your Own System for Free
 
 Ever since I started messing around with Excel in my teens and realized the power of VBA for building systems, I’ve always looked for the best way to create personal tools. In fact, I have a financial spreadsheet that I’ve been using **since 2013** to track all my monthly expenses. Of course, it’s not the exact same file—it has evolved over time, and today it lives in Google Sheets, doing the basics well and adapting to my routine.
 
@@ -22,7 +22,7 @@ It’s been working great for her: new features have been added and a few bugs f
 
 ## Migrating from a Home Server to Fly.io
 
-I originally hosted PocketBase on my *home server*, as mentioned in Part 1, but my old laptop started having some cooling fan issues, so I began decommissioning it. While looking for another place to host it, I ended up choosing **Fly.io**, taking advantage of their **$5/month free tier**.
+I originally hosted PocketBase on my *home server*, but my old laptop started having some cooling fan issues, so I began decommissioning it. While looking for another place to host it, I ended up choosing **Fly.io**, taking advantage of their **$5/month free tier**.
 
 I installed the Fly CLI on WSL2, deployed the `Dockerfile`, and that was it.
 

@@ -1,16 +1,14 @@
 ---
 layout: post
-title: "Hospedando APIs"
+title: "Hospedando Pocketbase"
 date: 2026-12-22
 image: '/assets/img/'
 permalink: /blog/hospedar-pocketbase
 lang: pt
 translation_key: /blog/hospedar-pocketbase
-translation_url: /en/blog/hosting-apis
-description: Como criar seu webapp de graça hoje (parte 2)
+translation_url: /en/blog/hosting-pocketbase
+description: Como hospedar sua propria API de graça
 ---
-
-# Como hospedar seu próprio sistema de graça (Parte 2)
 
 Desde que comecei a mexer com Excel na minha adolescência e entendi o poder do VBA na criação de sistemas, sempre busquei a melhor forma de criar sistemas pessoais. Aliás, tenho uma planilha financeira que uso **desde 2013** com todos os meus gastos do mês. Claro, ela não é a mesma — foi evoluindo com o tempo e hoje está no Google Sheets, fazendo o básico bem feito e se adaptando à minha rotina.
 
@@ -23,7 +21,7 @@ Para ela, está funcionando super bem: novas *features* foram incluídas e algun
 
 ## Migrando do Home Server para o Fly.io
 
-Eu tinha hospedado o PocketBase no meu *home server*, conforme disse na parte 1, mas meu notebook antigo começou com algumas falhas no *cooler* e iniciei o processo de desativá-lo. Procurando algum lugar para hospedar, no fim optei por usar o **Fly.io**, aproveitando o *free tier* de **US$ 5 mensais**.
+Eu tinha hospedado o PocketBase no meu *home server*, mas meu notebook antigo começou com algumas falhas no *cooler* e iniciei o processo de desativá-lo. Procurando algum lugar para hospedar, no fim optei por usar o **Fly.io**, aproveitando o *free tier* de **US$ 5 mensais**.
 
 Instalei a CLI do Fly no WSL2, fiz a publicação do `Dockerfile` e pronto. 
 
@@ -45,7 +43,9 @@ Estou apenas repetindo aqui algo que a AWS já advogava lá atrás, no início d
 
 O desafio é conciliar isso com as novas *features* que irão surgir através da IA assistida. Haverá um aumento da complexidade nos sistemas ao adicioná-las, gerando assim mais **débito cognitivo**, dada a velocidade da geração do novo código que sustenta essas *features*.
 
-Por fim, depois de terra, água, energia e internet, a IA é a mais nova camada de infraestrutura. O que vamos construir em cima dela? A ver.
+Por fim, depois de **terra**, **água**, **energia** e **internet**, a **IA** é a mais nova camada de infraestrutura. 
+
+O que vamos construir em cima dela? A ver.
 
 ---
 
